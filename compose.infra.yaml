@@ -10,11 +10,11 @@ services:
     restart: unless-stopped
     networks:
       - proxy-authelia
-      - proxy-librechat
+      # - proxy-librechat
       - proxy-redlib
       - proxy-freshrss
       - proxy-rsshub
-      - proxy-world-of-warships
+      - proxy-chicken-run
       - proxy-social-preview
     ports:
       - "80:80"

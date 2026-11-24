@@ -4,6 +4,12 @@ include:
   - ./compose.rss.yaml
 
 services:
+  chicken-run:
+    image: ghcr.io/elcaten/chicken-run:sha-d76f86a
+    container_name: chicken-run
+    networks:
+      - proxy-chicken-run
+    restart: unless-stopped
 
 # All included services declare their networks explicitly. Keep these definitions
 # here so cross-file links have one owner; deploy using this root Compose file.
@@ -15,6 +21,7 @@ networks:
   proxy-freshrss: {}
   proxy-social-preview: {}
   proxy-rsshub: {}
+  proxy-chicken-run: {}
 
   # Each backend link contains only the server and its required client.
   authelia-redis:
