@@ -39,7 +39,7 @@ services:
       - /root/data/authelia:/config
 
   redis:
-    image: redis@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
+    image: redis@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
     restart: unless-stopped
     container_name: redis
     networks:
@@ -53,7 +53,7 @@ services:
       retries: 5
 
   borgmatic:
-    image: ghcr.io/borgmatic-collective/borgmatic@sha256:9f50584a41a2d9c8cc3cdcd1276c94c35a822b785b59bf9ee1a72f6cbb1ee69c
+    image: ghcr.io/borgmatic-collective/borgmatic@sha256:2dc98d7721def49e36619a10d3a9a8fd3fc11d4453ba311a2f3b76a958e01d20
     container_name: borgmatic
     networks:
       - borgmatic-egress
