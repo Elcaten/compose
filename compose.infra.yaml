@@ -15,6 +15,7 @@ services:
       - proxy-freshrss
       - proxy-rsshub
       - proxy-social-preview
+      - proxy-infomate
     ports:
       - "80:80"
       - "443:443"
@@ -25,6 +26,7 @@ services:
       - /root/data/caddy/config:/config
       - /root/data/caddy/logs:/var/log/caddy
       - /root/data/caddy/cloudflare:/etc/cloudflare
+      - /root/src/infomate.club/static:/srv/infomate/static:ro
 
   authelia:
     container_name: authelia

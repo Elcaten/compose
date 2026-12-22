@@ -1,0 +1,65 @@
+name: "Infomate"
+
+x-infomate: &infomate
+  build:
+    context: /root/src/infomate.club
+  env_file: .env.infomate
+  environment:
+    MODE: production
+    DEBUG: "false"
+    PYTHONUNBUFFERED: "1"
+    APP_HOST: https://infomate.elcaten.net
+    POSTGRES_HOST: infomate-postgres
+  restart: unless-stopped
+  networks:
+    - proxy-infomate
+    - infomate-postgress
+
+services:
+  infomate:
+    <<: *infomate
+    container_name: infomate
+    # This target runs migrations before starting Gunicorn.
+    command: make docker-run-app
+    depends_on:
+      infomate-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 8816), 3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  infomate-init:
+    <<: *infomate
+    container_name: infomate-init
+    # Only seed boards.yml when explicitly requested on a fresh database.
+    profiles: ["infomate-init"]
+    command: make feed_init feed_refresh
+    restart: "no"
+    depends_on:
+      infomate:
+        condition: service_healthy
+
+  infomate-cron:
+    <<: *infomate
+    container_name: infomate-cron
+    command: make docker-run-cron
+    depends_on:
+      infomate:
+        condition: service_healthy
+
+  infomate-postgres:
+    image: postgres:15
+    container_name: infomate-postgres
+    env_file: .env.infomate
+    restart: unless-stopped
+    networks:
+      - infomate-postgress
+    volumes:
+      - /root/data/infomate/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
