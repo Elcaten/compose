@@ -50,7 +50,7 @@ services:
         condition: service_healthy
 
   infomate-postgres:
-    image: postgres:15
+    image: postgres:15@sha256:5d4ebd8c2a83b1322d09de54bbc5cf9aa452dad0437209204f6410603599b538
     container_name: infomate-postgres
     env_file: .env.infomate
     restart: unless-stopped
