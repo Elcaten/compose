@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
 
   rsshub:
-    image: diygod/rsshub:latest@sha256:7f0f09b91e4c4964b7d17ef13a9ba7b8dd224d8f5e17e1c8285580c7e193df14
+    image: diygod/rsshub:latest@sha256:6e77523259e49486978e5c5159e08b7bc9a4546dfd135dea5a0728910b5ba9a1
     container_name: rsshub
     networks:
       - proxy-rsshub
